@@ -1,0 +1,47 @@
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from backend.database import create_tables
+from backend.engine import generate_scenes
+
+app = FastAPI(
+    title="RADH AI",
+    description="AI Anime Creation Studio API",
+    version="1.0.0"
+)
+
+
+class StoryRequest(BaseModel):
+    story: str
+    total_scenes: int = 4
+
+
+@app.on_event("startup")
+def startup():
+    create_tables()
+
+
+@app.get("/")
+def home():
+    return {
+        "app": "RADH AI",
+        "status": "running"
+    }
+
+
+@app.post("/generate-scenes")
+def create_scenes(request: StoryRequest):
+    try:
+        scenes = generate_scenes(
+            request.story,
+            request.total_scenes
+        )
+        return {
+            "success": True,
+            "total_scenes": len(scenes),
+            "scenes": scenes
+        }
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
