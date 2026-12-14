@@ -1,0 +1,63 @@
+const generateBtn = document.getElementById("generateBtn");
+const storyInput = document.getElementById("story");
+const sceneCount = document.getElementById("sceneCount");
+const results = document.getElementById("results");
+const statusText = document.getElementById("status");
+
+generateBtn.addEventListener("click", async () => {
+    const story = storyInput.value.trim();
+    const totalScenes = Number(sceneCount.value);
+
+    if (!story) {
+        statusText.textContent = "Please enter your anime story.";
+        return;
+    }
+
+    generateBtn.disabled = true;
+    statusText.textContent = "Generating scenes...";
+    results.textContent = "";
+
+    try {
+        const response = await fetch("/generate-scenes", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                story: story,
+                total_scenes: totalScenes
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Generation failed");
+        }
+
+        data.scenes.forEach(scene => {
+            const card = document.createElement("div");
+            card.className = "scene";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Scene " + scene.scene_number;
+
+            const prompt = document.createElement("p");
+            prompt.textContent = scene.visual_prompt;
+
+            const camera = document.createElement("p");
+            camera.textContent = "Camera: " + scene.camera;
+
+            card.append(heading, prompt, camera);
+            results.appendChild(card);
+        });
+
+        statusText.textContent = "Scenes generated successfully!";
+    } catch (error) {
+        statusText.textContent =
+            "Error: " + error.message +
+            ". Check whether the backend is running.";
+    } finally {
+        generateBtn.disabled = false;
+    }
+});
