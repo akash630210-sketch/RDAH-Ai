@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RADH AI - Anime Creation Studio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>RADH AI</h1>
+    <p>AI Anime Creation Studio</p>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h2>Create Your Own Anime Universe</h2>
+        <p>Turn your original story into an anime episode.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Story Generator</h2>
+
+        <label for="story">Enter Your Anime Story</label>
+        <textarea id="story"
+            placeholder="Write your original anime story here..."></textarea>
+
+        <label for="sceneCount">Number of Scenes</label>
+        <select id="sceneCount">
+            <option value="4">4 Scenes</option>
+            <option value="10">10 Scenes</option>
+            <option value="20">20 Scenes</option>
+        </select>
+
+        <button id="generateBtn">Generate Anime Scenes</button>
+
+        <p id="status"></p>
+    </section>
+
+    <section class="panel">
+        <h2>Generated Scenes</h2>
+        <div id="results">
+            Your generated scenes will appear here.
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>RADH AI © 2026 | Anime Creation Studio</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
